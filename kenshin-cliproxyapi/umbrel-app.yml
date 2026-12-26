@@ -4,7 +4,7 @@ name: CLI Proxy API
 tagline: 複数の AI サービスを OpenAI 互換 API で利用
 icon: https://raw.githubusercontent.com/imeankenshin/umbrel-app-store/main/kenshin-cliproxyapi/icon.svg
 category: ai
-version: "8.1.38"
+version: "8.1.38-patch.1"
 port: 8317
 description: |-
   CLI Proxy API は、Codex、Claude、Gemini などへのリクエストを中継します。利用するサービスのアカウントや API キーが必要です。
@@ -19,7 +19,7 @@ submission: https://github.com/imeankenshin/umbrel-app-store/tree/main/kenshin-c
 repo: https://github.com/router-for-me/CLIProxyAPI
 support: https://github.com/imeankenshin/umbrel-app-store#readme
 gallery: []
-releaseNotes: CLI Proxy API の初回登録
+releaseNotes: アプリの動作ログをファイルに保存するように変更しました。
 dependencies: []
 path: /management.html
 defaultUsername: ""
