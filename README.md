@@ -27,5 +27,6 @@ https://github.com/imeankenshin/umbrel-app-store
 ## アプリ / Apps
 
 - [Hello World](./kenshin-hello-world) — ストアの動作確認用サンプルです。ポート4000を使用します。 / Test app for checking the store. Uses port 4000.
+- [Supermemory](./kenshin-supermemory) — Ollama を使う AI メモリサーバーです。ポート6767を使用します。 / Local AI memory server powered by Ollama. Uses port 6767.
 
 参考 / Reference — [Umbrel Community App Store Template](https://github.com/getumbrel/umbrel-community-app-store)

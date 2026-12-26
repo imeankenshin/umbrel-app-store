@@ -1,0 +1,23 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: kenshin-supermemory_server_1
+      APP_PORT: 6767
+
+  server:
+    image: supermemory/supermemory:0.0.9@sha256:557781468b448da518a0d45eacc0ff894bd7847769aa8a20023db2d51d6cef43
+    user: "1000:1000"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 40s
+    environment:
+      HOME: /data
+      OPENAI_BASE_URL: http://ollama_ollama_1:11434/v1
+      OPENAI_API_KEY: ollama
+      OPENAI_MODEL: qwen3:4b-instruct
+      SUPERMEMORY_EMBEDDING_PROVIDER: local
+      SUPERMEMORY_EMBEDDING_MODEL: Xenova/multilingual-e5-small
+      SUPERMEMORY_EMBEDDING_DIMENSIONS: "384"
+      SUPERMEMORY_DISABLE_TELEMETRY: "1"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
