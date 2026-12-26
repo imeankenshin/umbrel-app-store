@@ -1,0 +1,41 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: kenshin-cliproxyapi_server_1
+      APP_PORT: 8317
+      # API clients authenticate with Bearer tokens instead of an Umbrel session.
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    image: eceasy/cli-proxy-api:v8.1.38@sha256:0d70c7f81244a8a90e9a3925325f9cf26a3b420b76cecf3a65a9d52e80405057
+    user: "1000:1000"
+    init: true
+    restart: unless-stopped
+    working_dir: /data
+    environment:
+      HOME: /data
+      MANAGEMENT_PASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        : "$${MANAGEMENT_PASSWORD:?Missing Umbrel app password}"
+        umask 077
+        if [ ! -e config.yaml ]; then
+          key=$$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
+          test "$${#key}" -eq 64
+          cat > config.yaml.tmp <<EOF
+        config-version: 8
+        server:
+          port: 8317
+        access:
+          api-keys:
+            - "sk-$$key"
+        oauth:
+          auth-dir: /data/auths
+        EOF
+          mv config.yaml.tmp config.yaml
+        fi
+        exec /CLIProxyAPI/CLIProxyAPI -config /data/config.yaml
