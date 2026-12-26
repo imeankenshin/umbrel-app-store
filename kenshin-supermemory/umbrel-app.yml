@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: kenshin-supermemory
+name: Supermemory
+tagline: AI 用のメモリを Umbrel に保存して日本語で検索
+icon: https://raw.githubusercontent.com/imeankenshin/umbrel-app-store/main/kenshin-supermemory/icon.svg
+category: ai
+version: "0.0.9"
+port: 6767
+description: |-
+  Supermemory Local は、メモや文書から情報を抽出し、後から検索できる AI 用のメモリサーバーです。最大 10,000 件の文書を保存できます。テキストの処理には Umbrel の Ollama と多言語の埋め込みモデルを使います。
+
+  初回は umbrelOS のターミナルで Ollama を選び、ollama pull qwen3:4b-instruct を実行してください。モデルの取得にはインターネット接続と数 GB の空き容量が必要です。
+
+  次に Supermemory のターミナルで cat /data/api-key を実行し、表示されたキーをアプリの Memory タブに入力してください。キーは秘密にしてください。
+
+  個人用の非公式パッケージです。外部サービスが必要な Web ページや PDF の取り込みは未設定です。
+developer: Supermemory
+website: https://supermemory.ai
+submitter: imeankenshin
+submission: https://github.com/imeankenshin/umbrel-app-store/tree/main/kenshin-supermemory
+repo: https://github.com/supermemoryai/supermemory
+support: https://github.com/imeankenshin/umbrel-app-store#readme
+gallery: []
+releaseNotes: Supermemory Local の初回登録
+dependencies:
+  - ollama
+path: ""
+defaultUsername: ""
+defaultPassword: ""
