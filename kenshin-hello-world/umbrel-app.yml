@@ -1,0 +1,23 @@
+manifestVersion: 1
+id: kenshin-hello-world
+name: Hello World
+tagline: Kenshin App Storeの動作確認用サンプル
+icon: https://raw.githubusercontent.com/imeankenshin/umbrel-app-store/main/kenshin-hello-world/icon.svg
+category: Development
+version: "1.0.0"
+port: 4000
+description: >-
+  Umbrelのコミュニティストア用サンプルです。インストール後にアプリを開き、Hello Worldのページが表示されることを確認できます。
+  ポート4000を使用します。個人用の非公式パッケージで、サポートは提供していません。
+developer: Umbrel
+website: https://umbrel.com
+submitter: imeankenshin
+submission: https://github.com/imeankenshin/umbrel-app-store/tree/main/kenshin-hello-world
+repo: https://github.com/getumbrel/umbrel-community-app-store
+support: https://github.com/imeankenshin/umbrel-app-store#readme
+gallery: []
+releaseNotes: 初回登録
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

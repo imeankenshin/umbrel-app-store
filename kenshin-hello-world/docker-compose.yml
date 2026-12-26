@@ -1,0 +1,9 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: kenshin-hello-world_server_1
+      APP_PORT: 3000
+  server:
+    image: getumbrel/community-app-store-hello-world@sha256:78b37d041da620839c964cfdd97b7392716001b614e7c15d0df7362578a807f9
+    user: "1000:1000"
+    init: true
